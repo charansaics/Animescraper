@@ -17,7 +17,7 @@ for anime in all_anime:
 total_c = len(li_anime)
 
 print(f"These are  {total_c} here in the list  \n")
-# print(f"These are {len(textanimne)} top animes mentioned in the My anime list \n{textanimne} ")   
+
 
 
 
