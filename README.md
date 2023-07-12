@@ -1,2 +1,2 @@
-# firstwebscraper
- This is simple webscraper for top anime , i started this to practice basic webscraprin
+Simple webscraper which extracts top 50 anime from the website and store the data in animes text file 
+update once in 24 hrs if its on background 
