@@ -67,7 +67,6 @@ python -m unittest discover -v
 ## Notes
 
 * Each save replaces `animes/top_anime.csv` with the current matching results.
-* Older numbered `.txt` files already in `animes/` are not modified or removed.
 * Rankings and markup may change; the scraper will report layout or connection failures.
 * Use reasonable refresh intervals in watch mode and respect MyAnimeList's terms and usage policies.
 
