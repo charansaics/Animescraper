@@ -1,104 +1,77 @@
-Here's a professional and clean **README.md** file for your Anime Scraper project:
-
----
-
 # 🧾 Anime Scraper
 
-A simple Python-based web scraper that fetches and optionally saves the **Top 50 anime** from [MyAnimeList](https://myanimelist.net/topanime.php) using `requests` and `BeautifulSoup`.
-
----
+A Python command-line scraper that fetches anime rankings from [MyAnimeList](https://myanimelist.net/topanime.php) and optionally saves the results.
 
 ## 📌 Features
 
-* Displays the top 50 anime with:
+* Fetches the top 50 entries by default
+* Case-insensitive partial-name search
+* View results in the terminal
+* Save matching entries to `animes/top_anime.csv`
+* Optional refresh interval for watch mode
+* HTTP timeouts and clear errors for network or page-layout failures
 
-  * **Rank**
-  * **Name**
-  * **Rating**
-  * **More Info Link**
-* Search for a specific anime by name.
-* Option to:
+## Requirements
 
-  * Just view anime info.
-  * Save each anime's info to a text file in the `animes/` folder.
-* Repeats every 60 seconds if needed (background mode).
+* Python 3.9 or newer
+* Internet access
 
----
-
-## 🛠 Technologies Used
-
-* Python 3
-* `requests` library
-* `beautifulsoup4` for HTML parsing
-
----
-
-## 🚀 Getting Started
-
-### 📦 Prerequisites
-
-Make sure Python and pip are installed:
+## Installation
 
 ```bash
-python --version
-pip install requests beautifulsoup4
+git clone https://github.com/charansaics/Animescraper.git
+cd Animescraper
+python -m pip install -r requirements.txt
 ```
 
----
-
-### 📁 Installation & Running
-
-1. **Clone the repo:**
+## Usage
 
 ```bash
-git clone https://github.com/your-username/anime-scraper.git
-cd anime-scraper
+python scraper.py
 ```
 
-2. **Run the script:**
+The script prompts for a search term and action. To run non-interactively:
 
 ```bash
-python anime_scraper.py
+python scraper.py --search "fullmetal" --action view
+python scraper.py --search "one piece" --action save
+python scraper.py --limit 25 --action view
+python scraper.py --action view --watch 300
 ```
 
----
+CLI options:
 
-## 🧪 How It Works
-
-1. Scrapes the [Top Anime](https://myanimelist.net/topanime.php) page.
-2. Prompts:
-
-   * Enter an anime name to search or press enter to skip.
-   * Choose between viewing info, saving info, or quitting.
-3. Saves results in the `animes/` folder as `.txt` files (if selected).
-4. Optionally reruns every 60 seconds for continuous monitoring.
-
----
+| Option | Description |
+| --- | --- |
+| `-s`, `--search` | Case-insensitive partial title search |
+| `-a`, `--action` | `view` or `save` |
+| `-n`, `--limit` | Number of rankings to fetch (default: 50) |
+| `-w`, `--watch SECONDS` | Refresh repeatedly at the given interval |
+| `-h`, `--help` | Show command help |
 
 ## 📁 Sample Output
 
-```txt
-Rank: #1
-Anime name: Fullmetal Alchemist: Brotherhood
-More info: https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood
-Rating: 9.10
+Saving results creates or replaces `animes/top_anime.csv`:
+
+```csv
+rank,anime_name,url,rating
+1,Fullmetal Alchemist: Brotherhood,https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood,9.11
 ```
 
----
+## Testing
 
-## ⚠️ Notes
+```bash
+python -m unittest discover -v
+```
 
-* Ensure an `animes/` directory exists or will be created in the same folder to save files.
-* Handles case sensitivity in anime search (use exact casing for best results).
-* Currently limited to scraping the first 50 anime from the page.
+## Notes
 
----
+* Each save replaces `animes/top_anime.csv` with the current matching results.
+* Older numbered `.txt` files already in `animes/` are not modified or removed.
+* Rankings and markup may change; the scraper will report layout or connection failures.
+* Use reasonable refresh intervals in watch mode and respect MyAnimeList's terms and usage policies.
 
 ## 📄 License
 
 This project is licensed under the MIT License.
-
----
-
-Let me know if you want help improving or restructuring the code too!
 
